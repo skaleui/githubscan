@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "github-scanner": {
+      "command": "node",
+      "args": [
+        "/ABSOLUTE/PATH/TO/enterprise-github-scan/mcp-server/build/index.js"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "ghp_your_github_personal_access_token_here",
+        "GITHUB_API_URL": "https://github.yourcompany.com/api/v3",
+        "DATABASE_PATH": "/ABSOLUTE/PATH/TO/enterprise-github-scan/scan-data.db",
+        "DEFAULT_ORG": "your-org-name",
+        "MIN_STARS": "0"
+      }
+    }
+  }
+}

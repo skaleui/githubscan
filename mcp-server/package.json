@@ -1,0 +1,38 @@
+{
+  "name": "github-enterprise-scanner-mcp-server",
+  "version": "2.0.0",
+  "description": "MCP server for GitHub Enterprise package scanner with fast mode, caching, and comprehensive database queries",
+  "type": "module",
+  "bin": {
+    "github-scanner-mcp": "./build/index.js"
+  },
+  "scripts": {
+    "build": "tsc && chmod 755 build/index.js",
+    "watch": "tsc --watch",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "github",
+    "scanner",
+    "security",
+    "packages"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@octokit/rest": "^20.0.2",
+    "axios": "^1.6.7",
+    "better-sqlite3": "^9.4.3",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.9",
+    "@types/node": "^20.11.19",
+    "typescript": "^5.3.3"
+  },
+  "files": [
+    "build"
+  ]
+}

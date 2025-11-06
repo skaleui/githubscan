@@ -1,0 +1,221 @@
+{
+  "scanDate": "2024-12-30T20:35:00.000Z",
+  "organization": "example-org",
+  "repositories": [
+    {
+      "name": "web-app",
+      "fullName": "example-org/web-app",
+      "url": "https://github.com/example-org/web-app",
+      "description": "Main web application",
+      "lastUpdated": "2024-12-30T15:30:00Z",
+      "language": "TypeScript",
+      "dependencies": {
+        "express": "^4.18.0",
+        "lodash": "^4.17.20",
+        "react": "^18.2.0"
+      },
+      "devDependencies": {
+        "jest": "^29.0.0",
+        "@types/node": "^18.0.0"
+      }
+    },
+    {
+      "name": "api-service",
+      "fullName": "example-org/api-service",
+      "url": "https://github.com/example-org/api-service",
+      "description": "REST API service",
+      "lastUpdated": "2024-12-29T10:15:00Z",
+      "language": "JavaScript",
+      "dependencies": {
+        "express": "^4.17.1",
+        "axios": "^0.27.0",
+        "jsonwebtoken": "^8.5.1"
+      },
+      "devDependencies": {
+        "nodemon": "^2.0.0"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "name": "express",
+      "repositories": [
+        {
+          "repo": "example-org/web-app",
+          "url": "https://github.com/example-org/web-app",
+          "version": "^4.18.0",
+          "type": "dependency"
+        },
+        {
+          "repo": "example-org/api-service",
+          "url": "https://github.com/example-org/api-service",
+          "version": "^4.17.1",
+          "type": "dependency"
+        }
+      ],
+      "totalUsage": 2,
+      "versions": ["^4.18.0", "^4.17.1"],
+      "securityAnalysis": {
+        "hasVulnerabilities": false,
+        "vulnerabilityCount": 0,
+        "highestSeverity": "none",
+        "vulnerabilities": [],
+        "lastChecked": "2024-12-30T20:35:00.000Z",
+        "securityScore": 100
+      }
+    },
+    {
+      "name": "lodash",
+      "repositories": [
+        {
+          "repo": "example-org/web-app",
+          "url": "https://github.com/example-org/web-app",
+          "version": "^4.17.20",
+          "type": "dependency"
+        }
+      ],
+      "totalUsage": 1,
+      "versions": ["^4.17.20"],
+      "securityAnalysis": {
+        "hasVulnerabilities": true,
+        "vulnerabilityCount": 2,
+        "highestSeverity": "high",
+        "vulnerabilities": [
+          {
+            "id": "CVE-2021-23337",
+            "title": "Command Injection in lodash",
+            "description": "Lodash versions prior to 4.17.21 are vulnerable to Command Injection via the template function.",
+            "severity": "high",
+            "cvssScore": 7.2,
+            "cve": "CVE-2021-23337",
+            "reference": "https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+            "patchedVersions": [">=4.17.21"]
+          },
+          {
+            "id": "CVE-2020-8203",
+            "title": "Prototype Pollution in lodash",
+            "description": "Lodash versions prior to 4.17.19 are vulnerable to Prototype Pollution via the zipObjectDeep function.",
+            "severity": "medium",
+            "cvssScore": 5.6,
+            "cve": "CVE-2020-8203",
+            "reference": "https://github.com/advisories/GHSA-p6mc-m468-83gw",
+            "patchedVersions": [">=4.17.19"]
+          }
+        ],
+        "lastChecked": "2024-12-30T20:35:00.000Z",
+        "securityScore": 25
+      }
+    },
+    {
+      "name": "react",
+      "repositories": [
+        {
+          "repo": "example-org/web-app",
+          "url": "https://github.com/example-org/web-app",
+          "version": "^18.2.0",
+          "type": "dependency"
+        }
+      ],
+      "totalUsage": 1,
+      "versions": ["^18.2.0"],
+      "securityAnalysis": {
+        "hasVulnerabilities": false,
+        "vulnerabilityCount": 0,
+        "highestSeverity": "none",
+        "vulnerabilities": [],
+        "lastChecked": "2024-12-30T20:35:00.000Z",
+        "securityScore": 100
+      }
+    },
+    {
+      "name": "axios",
+      "repositories": [
+        {
+          "repo": "example-org/api-service",
+          "url": "https://github.com/example-org/api-service",
+          "version": "^0.27.0",
+          "type": "dependency"
+        }
+      ],
+      "totalUsage": 1,
+      "versions": ["^0.27.0"],
+      "securityAnalysis": {
+        "hasVulnerabilities": true,
+        "vulnerabilityCount": 1,
+        "highestSeverity": "medium",
+        "vulnerabilities": [
+          {
+            "id": "CVE-2023-45857",
+            "title": "Cross-Site Request Forgery in axios",
+            "description": "Axios NPM package versions 0.8.1 to 1.5.1 are vulnerable to Inefficient Regular Expression Complexity.",
+            "severity": "medium",
+            "cvssScore": 6.5,
+            "cve": "CVE-2023-45857",
+            "reference": "https://github.com/advisories/GHSA-wf5p-g6vw-rhxx",
+            "patchedVersions": [">=1.6.0"]
+          }
+        ],
+        "lastChecked": "2024-12-30T20:35:00.000Z",
+        "securityScore": 70
+      }
+    },
+    {
+      "name": "jsonwebtoken",
+      "repositories": [
+        {
+          "repo": "example-org/api-service",
+          "url": "https://github.com/example-org/api-service",
+          "version": "^8.5.1",
+          "type": "dependency"
+        }
+      ],
+      "totalUsage": 1,
+      "versions": ["^8.5.1"],
+      "securityAnalysis": {
+        "hasVulnerabilities": true,
+        "vulnerabilityCount": 3,
+        "highestSeverity": "critical",
+        "vulnerabilities": [
+          {
+            "id": "CVE-2022-23529",
+            "title": "jsonwebtoken unrestricted key type could lead to legacy RSA PKCS#1 signing",
+            "description": "Affected versions of jsonwebtoken library could be misconfigured so that legacy RSASSA-PKCS1-v1_5 RSA signatures are used.",
+            "severity": "critical",
+            "cvssScore": 9.8,
+            "cve": "CVE-2022-23529",
+            "reference": "https://github.com/advisories/GHSA-8cf7-32gw-wr33",
+            "patchedVersions": [">=9.0.0"]
+          },
+          {
+            "id": "CVE-2022-23540",
+            "title": "jsonwebtoken has insecure input validation in jwt.verify function",
+            "description": "Race condition in jsonwebtoken when validating a JWT using the verify function could result in authentication bypass.",
+            "severity": "high",
+            "cvssScore": 8.1,
+            "cve": "CVE-2022-23540",
+            "reference": "https://github.com/advisories/GHSA-qwcr-r2fm-qrc7",
+            "patchedVersions": [">=9.0.0"]
+          },
+          {
+            "id": "CVE-2022-23539",
+            "title": "jsonwebtoken unrestricted key type could lead to legacy RSA PKCS#1 signing",
+            "description": "Versions of the package jsonwebtoken before 9.0.0 are vulnerable to Use of a Broken or Risky Cryptographic Algorithm.",
+            "severity": "medium",
+            "cvssScore": 5.9,
+            "cve": "CVE-2022-23539",
+            "reference": "https://github.com/advisories/GHSA-hjrf-2m68-5959",
+            "patchedVersions": [">=9.0.0"]
+          }
+        ],
+        "lastChecked": "2024-12-30T20:35:00.000Z",
+        "securityScore": 10
+      }
+    }
+  ],
+  "summary": {
+    "totalRepos": 2,
+    "reposWithPackageJson": 2,
+    "totalPackages": 6,
+    "uniquePackages": 5
+  }
+}

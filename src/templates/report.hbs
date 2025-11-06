@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPM Package Usage Report - {{organization}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group label {
+            font-weight: 500;
+        }
+        
+        .filter-group input, .filter-group select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .packages-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #e9ecef;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        th:hover {
+            background: #e9ecef;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .package-name {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        .package-link {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .package-link:hover {
+            text-decoration: underline;
+        }
+        
+        .usage-count {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        
+        .version-tag {
+            background: #f5f5f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin: 0.1rem;
+            display: inline-block;
+        }
+        
+        .update-badge {
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin: 0.1rem;
+            display: inline-block;
+        }
+        
+        .update-major {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .update-minor {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .update-patch {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        .repositories-list {
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+            border-radius: 4px;
+            padding: 0.5rem;
+            background: #fafafa;
+        }
+        
+        .repo-item {
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .repo-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .repo-name {
+            font-weight: 500;
+        }
+        
+        .repo-version {
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            table {
+                font-size: 0.85rem;
+            }
+            
+            th, td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 NPM Package Usage Report</h1>
+            <p>Organization: <strong>{{organization}}</strong> | Generated: {{generatedAt}}</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">{{formatNumber summary.totalRepos}}</span>
+                <div class="stat-label">Total Repositories</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">{{formatNumber summary.reposWithPackageJson}}</span>
+                <div class="stat-label">Repos with package.json</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">{{formatNumber summary.uniquePackages}}</span>
+                <div class="stat-label">Unique Packages</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">{{formatNumber summary.totalPackages}}</span>
+                <div class="stat-label">Total Package References</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="packageFilter">Filter packages:</label>
+                <input type="text" id="packageFilter" placeholder="Search package names...">
+                
+                <label for="sortBy">Sort by:</label>
+                <select id="sortBy">
+                    <option value="usage">Usage Count</option>
+                    <option value="name">Package Name</option>
+                    <option value="repos">Repository Count</option>
+                </select>
+                
+                {{#if hasNpmInfo}}
+                <label for="showUpdates">Show only packages with updates:</label>
+                <input type="checkbox" id="showUpdates">
+                {{/if}}
+            </div>
+        </div>
+
+        <div class="packages-table">
+            <table id="packagesTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Package Name 📦</th>
+                        <th onclick="sortTable(1)">Usage Count 📊</th>
+                        <th onclick="sortTable(2)">Versions Used 🏷️</th>
+                        <th onclick="sortTable(3)">Repositories 📂</th>
+                        {{#if hasNpmInfo}}
+                        <th onclick="sortTable(4)">NPM Info 🔗</th>
+                        {{/if}}
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each packages}}
+                    <tr class="package-row" data-package-name="{{name}}" data-usage="{{totalUsage}}" data-has-updates="{{#each updateInfo}}{{#if hasUpdate}}true{{/if}}{{/each}}">
+                        <td>
+                            <div class="package-name">{{name}}</div>
+                            {{#if npmInfo.description}}
+                            <div style="color: #666; font-size: 0.85rem; margin-top: 0.25rem;">
+                                {{truncate npmInfo.description 100}}
+                            </div>
+                            {{/if}}
+                        </td>
+                        <td>
+                            <span class="usage-count">{{totalUsage}} references</span>
+                        </td>
+                        <td>
+                            {{#each versions}}
+                            <span class="version-tag">{{this}}</span>
+                            {{/each}}
+                            {{#if ../npmInfo.latest}}
+                            <div style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;">
+                                Latest: <strong>{{../npmInfo.latest}}</strong>
+                            </div>
+                            {{/if}}
+                            {{#each updateInfo}}
+                            {{#if hasUpdate}}
+                            <div class="update-badge update-{{updateType}}">
+                                {{version}} → {{latestVersion}} ({{updateType}})
+                            </div>
+                            {{/if}}
+                            {{/each}}
+                        </td>
+                        <td>
+                            <div class="repositories-list">
+                                {{#each repositories}}
+                                <div class="repo-item">
+                                    <div class="repo-name">
+                                        <a href="{{url}}" target="_blank" class="package-link">{{repo}}</a>
+                                    </div>
+                                    <div class="repo-version">{{type}}: {{version}}</div>
+                                </div>
+                                {{/each}}
+                            </div>
+                        </td>
+                        {{#if ../hasNpmInfo}}
+                        <td>
+                            {{#if npmInfo}}
+                            <div>
+                                <a href="https://www.npmjs.com/package/{{name}}" target="_blank" class="package-link">
+                                    View on NPM ↗
+                                </a>
+                            </div>
+                            {{#if npmInfo.homepage}}
+                            <div style="margin-top: 0.25rem;">
+                                <a href="{{npmInfo.homepage}}" target="_blank" class="package-link">
+                                    Homepage ↗
+                                </a>
+                            </div>
+                            {{/if}}
+                            {{#if npmInfo.license}}
+                            <div style="color: #666; font-size: 0.8rem; margin-top: 0.25rem;">
+                                License: {{npmInfo.license}}
+                            </div>
+                            {{/if}}
+                            {{else}}
+                            <span style="color: #999;">N/A</span>
+                            {{/if}}
+                        </td>
+                        {{/if}}
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Generated by Enterprise GitHub Scanner | Scan Date: {{formatDate scanDate}}</p>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.getElementById('packageFilter').addEventListener('input', function(e) {
+            const filter = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.package-row');
+            
+            rows.forEach(row => {
+                const packageName = row.dataset.packageName.toLowerCase();
+                if (packageName.includes(filter)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Show updates filter
+        const showUpdatesCheckbox = document.getElementById('showUpdates');
+        if (showUpdatesCheckbox) {
+            showUpdatesCheckbox.addEventListener('change', function(e) {
+                const rows = document.querySelectorAll('.package-row');
+                
+                rows.forEach(row => {
+                    if (e.target.checked) {
+                        if (row.dataset.hasUpdates === 'true') {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    } else {
+                        row.style.display = '';
+                    }
+                });
+            });
+        }
+
+        // Sort functionality
+        document.getElementById('sortBy').addEventListener('change', function(e) {
+            const sortBy = e.target.value;
+            const tbody = document.querySelector('#packagesTable tbody');
+            const rows = Array.from(tbody.querySelectorAll('.package-row'));
+            
+            rows.sort((a, b) => {
+                switch (sortBy) {
+                    case 'usage':
+                        return parseInt(b.dataset.usage) - parseInt(a.dataset.usage);
+                    case 'name':
+                        return a.dataset.packageName.localeCompare(b.dataset.packageName);
+                    case 'repos':
+                        const aRepos = a.querySelectorAll('.repo-item').length;
+                        const bRepos = b.querySelectorAll('.repo-item').length;
+                        return bRepos - aRepos;
+                    default:
+                        return 0;
+                }
+            });
+            
+            rows.forEach(row => tbody.appendChild(row));
+        });
+
+        // Table sorting
+        function sortTable(columnIndex) {
+            const table = document.getElementById('packagesTable');
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            
+            // Simple sorting implementation
+            rows.sort((a, b) => {
+                const aVal = a.cells[columnIndex].textContent.trim();
+                const bVal = b.cells[columnIndex].textContent.trim();
+                
+                // Check if numeric
+                const aNum = parseInt(aVal);
+                const bNum = parseInt(bVal);
+                
+                if (!isNaN(aNum) && !isNaN(bNum)) {
+                    return bNum - aNum; // Descending for numbers
+                }
+                
+                return aVal.localeCompare(bVal); // Ascending for text
+            });
+            
+            rows.forEach(row => tbody.appendChild(row));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+.env
+reports/
+*.log
+.DS_Store
+coverage/
+.nyc_output/
+dist/
+.next/
+*.tsbuildinfo
+web-app/node_modules/
+web-app/.next/

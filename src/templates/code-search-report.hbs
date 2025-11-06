@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Usage Report: {{packageName}}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group label {
+            font-weight: 500;
+        }
+        
+        .filter-group input, .filter-group select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .repository-card {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .repo-header {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .repo-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .repo-meta {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-secondary {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .usage-count {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .code-usages {
+            padding: 1.5rem;
+        }
+        
+        .usage-item {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            margin-bottom: 1rem;
+            border-radius: 0 4px 4px 0;
+            overflow: hidden;
+        }
+        
+        .usage-header {
+            background: #e9ecef;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .file-path {
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9rem;
+            color: #495057;
+        }
+        
+        .line-number {
+            background: #6c757d;
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+        
+        .usage-type {
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        
+        .type-import {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .type-require {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .type-dynamic-import {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .type-other {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .code-content {
+            padding: 1rem;
+            background: #2d3748;
+            color: #e2e8f0;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        .no-usages {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .file-types {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+        
+        .file-type {
+            background: #6c757d;
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .repo-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Code Usage Report: {{packageName}}</h1>
+            <p>Searching for actual code usage in repository source files | Generated: {{generatedAt}}</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span class="stat-number">{{totalRepos}}</span>
+                <div class="stat-label">Repositories Searched</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">{{reposWithUsage}}</span>
+                <div class="stat-label">Repos with Code Usage</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">{{reposWithPackageJson}}</span>
+                <div class="stat-label">Listed in package.json</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">{{totalUsages}}</span>
+                <div class="stat-label">Total Code References</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="repoFilter">Filter repositories:</label>
+                <input type="text" id="repoFilter" placeholder="Search repository names...">
+                
+                <label for="usageTypeFilter">Filter by usage type:</label>
+                <select id="usageTypeFilter">
+                    <option value="">All Types</option>
+                    <option value="import">ES6 Import</option>
+                    <option value="require">CommonJS Require</option>
+                    <option value="dynamic-import">Dynamic Import</option>
+                    <option value="other">Other</option>
+                </select>
+                
+                <label for="showOnlyWithUsage">Show only repositories with code usage:</label>
+                <input type="checkbox" id="showOnlyWithUsage">
+            </div>
+        </div>
+
+        {{#each results}}
+        <div class="repository-card" data-repo-name="{{repository}}" data-has-usage="{{#if totalUsages}}true{{else}}false{{/if}}">
+            <div class="repo-header">
+                <div class="repo-name">{{repository}}</div>
+                <div class="repo-meta">
+                    {{#if isInPackageJson}}
+                    <span class="badge badge-success">📦 In package.json</span>
+                    {{else}}
+                    <span class="badge badge-warning">❌ Not in package.json</span>
+                    {{/if}}
+                    
+                    {{#if totalUsages}}
+                    <span class="usage-count">{{totalUsages}} code usage{{#if (gt totalUsages 1)}}s{{/if}}</span>
+                    {{else}}
+                    <span class="badge badge-secondary">No code usage found</span>
+                    {{/if}}
+                    
+                    {{#if fileTypes.length}}
+                    <div class="file-types">
+                        {{#each fileTypes}}
+                        <span class="file-type">{{this}}</span>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+                </div>
+            </div>
+            
+            {{#if codeUsages.length}}
+            <div class="code-usages">
+                {{#each codeUsages}}
+                <div class="usage-item" data-usage-type="{{usageType}}">
+                    <div class="usage-header">
+                        <span class="file-path">{{file}}</span>
+                        <div>
+                            <span class="line-number">Line {{line}}</span>
+                            <span class="usage-type type-{{usageType}}">{{usageType}}</span>
+                        </div>
+                    </div>
+                    <div class="code-content">{{content}}</div>
+                </div>
+                {{/each}}
+            </div>
+            {{else}}
+            <div class="no-usages">
+                {{#if ../isInPackageJson}}
+                📦 Package is listed in package.json but no code usage found in scanned files
+                {{else}}
+                🔍 No code usage found for this package
+                {{/if}}
+            </div>
+            {{/if}}
+        </div>
+        {{/each}}
+
+        {{#unless results.length}}
+        <div style="text-align: center; padding: 3rem; background: white; border-radius: 8px;">
+            <h3>🔍 No repositories found</h3>
+            <p>No repositories were found or accessible for scanning.</p>
+        </div>
+        {{/unless}}
+
+        <div class="footer">
+            <p>Generated by Enterprise GitHub Code Scanner</p>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        document.getElementById('repoFilter').addEventListener('input', function(e) {
+            const filter = e.target.value.toLowerCase();
+            filterRepositories();
+        });
+
+        document.getElementById('usageTypeFilter').addEventListener('change', function(e) {
+            filterRepositories();
+        });
+
+        document.getElementById('showOnlyWithUsage').addEventListener('change', function(e) {
+            filterRepositories();
+        });
+
+        function filterRepositories() {
+            const repoFilter = document.getElementById('repoFilter').value.toLowerCase();
+            const usageTypeFilter = document.getElementById('usageTypeFilter').value;
+            const showOnlyWithUsage = document.getElementById('showOnlyWithUsage').checked;
+            
+            const cards = document.querySelectorAll('.repository-card');
+            
+            cards.forEach(card => {
+                const repoName = card.dataset.repoName.toLowerCase();
+                const hasUsage = card.dataset.hasUsage === 'true';
+                
+                let showCard = true;
+                
+                // Filter by repository name
+                if (repoFilter && !repoName.includes(repoFilter)) {
+                    showCard = false;
+                }
+                
+                // Filter by usage existence
+                if (showOnlyWithUsage && !hasUsage) {
+                    showCard = false;
+                }
+                
+                // Filter by usage type
+                if (usageTypeFilter) {
+                    const hasMatchingUsage = card.querySelectorAll(`[data-usage-type="${usageTypeFilter}"]`).length > 0;
+                    if (!hasMatchingUsage) {
+                        showCard = false;
+                    }
+                }
+                
+                card.style.display = showCard ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

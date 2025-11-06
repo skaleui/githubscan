@@ -1,0 +1,209 @@
+{
+  "scanDate": "2024-10-08T22:00:00.000Z",
+  "organization": "sample-org",
+  "summary": {
+    "totalRepos": 25,
+    "reposWithPackageJson": 20,
+    "totalPackages": 85,
+    "uniquePackages": 35
+  },
+  "packages": [
+    {
+      "name": "react",
+      "totalUsage": 12,
+      "versions": ["^18.2.0", "^17.0.2", "^16.14.0"],
+      "repositories": [
+        {
+          "repo": "sample-org/web-app",
+          "url": "https://github.com/sample-org/web-app",
+          "version": "^18.2.0",
+          "type": "dependency"
+        },
+        {
+          "repo": "sample-org/admin-panel",
+          "url": "https://github.com/sample-org/admin-panel",
+          "version": "^18.2.0",
+          "type": "dependency"
+        },
+        {
+          "repo": "sample-org/mobile-app",
+          "url": "https://github.com/sample-org/mobile-app",
+          "version": "^17.0.2",
+          "type": "dependency"
+        }
+      ],
+      "npmInfo": {
+        "latest": "18.2.0",
+        "description": "A JavaScript library for building user interfaces"
+      }
+    },
+    {
+      "name": "lodash",
+      "totalUsage": 18,
+      "versions": ["^4.17.21", "^4.17.20"],
+      "repositories": [
+        {
+          "repo": "sample-org/api-server",
+          "url": "https://github.com/sample-org/api-server",
+          "version": "^4.17.21",
+          "type": "dependency"
+        },
+        {
+          "repo": "sample-org/data-processor",
+          "url": "https://github.com/sample-org/data-processor",
+          "version": "^4.17.21",
+          "type": "dependency"
+        },
+        {
+          "repo": "sample-org/utils",
+          "url": "https://github.com/sample-org/utils",
+          "version": "^4.17.20",
+          "type": "dependency"
+        }
+      ],
+      "npmInfo": {
+        "latest": "4.17.21",
+        "description": "A modern JavaScript utility library delivering modularity, performance, & extras."
+      }
+    },
+    {
+      "name": "express",
+      "totalUsage": 8,
+      "versions": ["^4.18.2", "^4.17.1"],
+      "repositories": [
+        {
+          "repo": "sample-org/api-server",
+          "url": "https://github.com/sample-org/api-server",
+          "version": "^4.18.2",
+          "type": "dependency"
+        },
+        {
+          "repo": "sample-org/auth-service",
+          "url": "https://github.com/sample-org/auth-service",
+          "version": "^4.18.2",
+          "type": "dependency"
+        }
+      ],
+      "npmInfo": {
+        "latest": "4.18.2",
+        "description": "Fast, unopinionated, minimalist web framework for node."
+      }
+    },
+    {
+      "name": "@types/node",
+      "totalUsage": 15,
+      "versions": ["^20.8.0", "^18.15.0"],
+      "repositories": [
+        {
+          "repo": "sample-org/api-server",
+          "url": "https://github.com/sample-org/api-server",
+          "version": "^20.8.0",
+          "type": "devDependency"
+        },
+        {
+          "repo": "sample-org/web-app",
+          "url": "https://github.com/sample-org/web-app",
+          "version": "^20.8.0",
+          "type": "devDependency"
+        }
+      ],
+      "npmInfo": {
+        "latest": "20.8.0",
+        "description": "TypeScript definitions for Node.js"
+      }
+    },
+    {
+      "name": "typescript",
+      "totalUsage": 14,
+      "versions": ["^5.2.2", "^4.9.5"],
+      "repositories": [
+        {
+          "repo": "sample-org/web-app",
+          "url": "https://github.com/sample-org/web-app",
+          "version": "^5.2.2",
+          "type": "devDependency"
+        },
+        {
+          "repo": "sample-org/api-server",
+          "url": "https://github.com/sample-org/api-server",
+          "version": "^5.2.2",
+          "type": "devDependency"
+        }
+      ],
+      "npmInfo": {
+        "latest": "5.2.2",
+        "description": "TypeScript is a language for application scale JavaScript development"
+      }
+    }
+  ],
+  "repositories": [
+    {
+      "name": "web-app",
+      "fullName": "sample-org/web-app",
+      "url": "https://github.com/sample-org/web-app",
+      "language": "TypeScript",
+      "description": "Main web application built with React",
+      "lastUpdated": "2024-10-08T20:00:00.000Z",
+      "dependencies": {
+        "react": "^18.2.0",
+        "lodash": "^4.17.21"
+      },
+      "devDependencies": {
+        "@types/node": "^20.8.0",
+        "typescript": "^5.2.2"
+      }
+    },
+    {
+      "name": "api-server",
+      "fullName": "sample-org/api-server",
+      "url": "https://github.com/sample-org/api-server",
+      "language": "TypeScript",
+      "description": "REST API server with Express",
+      "lastUpdated": "2024-10-08T19:30:00.000Z",
+      "dependencies": {
+        "express": "^4.18.2",
+        "lodash": "^4.17.21"
+      },
+      "devDependencies": {
+        "@types/node": "^20.8.0",
+        "typescript": "^5.2.2"
+      }
+    },
+    {
+      "name": "admin-panel",
+      "fullName": "sample-org/admin-panel",
+      "url": "https://github.com/sample-org/admin-panel",
+      "language": "JavaScript",
+      "description": "Admin dashboard interface",
+      "lastUpdated": "2024-10-08T18:00:00.000Z",
+      "dependencies": {
+        "react": "^18.2.0"
+      },
+      "devDependencies": {}
+    },
+    {
+      "name": "mobile-app",
+      "fullName": "sample-org/mobile-app",
+      "url": "https://github.com/sample-org/mobile-app",
+      "language": "JavaScript",
+      "description": "React Native mobile application",
+      "lastUpdated": "2024-10-08T17:00:00.000Z",
+      "dependencies": {
+        "react": "^17.0.2"
+      },
+      "devDependencies": {}
+    },
+    {
+      "name": "auth-service",
+      "fullName": "sample-org/auth-service",
+      "url": "https://github.com/sample-org/auth-service",
+      "language": "Node.js",
+      "description": "Authentication microservice",
+      "lastUpdated": "2024-10-08T16:00:00.000Z",
+      "dependencies": {
+        "express": "^4.18.2"
+      },
+      "devDependencies": {}
+    }
+  ]
+}
